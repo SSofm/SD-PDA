@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jetpack Compose - Modifier Guide</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          line-height: 1.7;
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 40px;
+          background: #f5f7fb;
+          color: #222;
+        }
+
+        h1, h2, h3 {
+          color: #1a3d7c;
+        }
+
+        h1 {
+          border-bottom: 3px solid #1a3d7c;
+          padding-bottom: 10px;
+        }
+
+        .card {
+          background: white;
+          padding: 24px;
+          border-radius: 14px;
+          margin-bottom: 24px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        pre {
+          background: #1e1e1e;
+          color: #dcdcdc;
+          padding: 16px;
+          overflow-x: auto;
+          border-radius: 10px;
+        }
+
+        code {
+          font-family: Consolas, monospace;
+        }
+
+        ul {
+          padding-left: 20px;
+        }
+
+        .highlight {
+          background: #e8f0ff;
+          padding: 12px;
+          border-left: 5px solid #1a3d7c;
+          border-radius: 8px;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 16px;
+        }
+
+        th, td {
+          border: 1px solid #ccc;
+          padding: 12px;
+          text-align: left;
+        }
+
+        th {
+          background: #dfe9ff;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Jetpack Compose - Modifier Guide</h1>
+
+<div class="card">
+    <h2>Modifier là gì?</h2>
+
+    <p>
+        Trong Jetpack Compose, <strong>Modifier</strong> là công cụ dùng để thay đổi cách một composable hiển thị hoặc hoạt động.
+    </p>
+
+    <div class="highlight">
+        Modifier = Bộ công cụ chỉnh UI
+    </div>
+
+    <p>
+        Modifier giúp bạn:
+    </p>
+
+    <ul>
+        <li>Chỉnh kích thước</li>
+        <li>Chỉnh khoảng cách</li>
+        <li>Chỉnh vị trí</li>
+        <li>Bo góc</li>
+        <li>Đổi background</li>
+        <li>Bắt sự kiện click</li>
+        <li>Animation</li>
+        <li>Scroll</li>
+        <li>Drag</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Ví dụ cơ bản</h2>
+
+    <pre><code>Text(
+    text = "Hello",
+    modifier = Modifier.padding(16.dp)
+)</code></pre>
+
+    <p>
+        Ở đây:
+    </p>
+
+    <pre><code>Modifier.padding(16.dp)</code></pre>
+
+    <p>
+        nghĩa là thêm khoảng cách xung quanh Text.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Modifier hoạt động như thế nào?</h2>
+
+    <p>
+        Modifier hoạt động theo kiểu chain.
+    </p>
+
+    <pre><code>Modifier
+    .fillMaxWidth()
+    .padding(16.dp)
+    .background(Color.Gray)</code></pre>
+
+    <p>
+        Mỗi modifier sẽ tạo ra một layer mới.
+    </p>
+
+    <div class="highlight">
+        Thứ tự modifier cực kỳ quan trọng.
+    </div>
+</div>
+
+<div class="card">
+    <h2>Ví dụ về thứ tự Modifier</h2>
+
+    <h3>Case 1</h3>
+
+    <pre><code>Modifier
+    .background(Color.Red)
+    .padding(16.dp)</code></pre>
+
+    <p>
+        Padding nằm bên trong background.
+    </p>
+
+    <h3>Case 2</h3>
+
+    <pre><code>Modifier
+    .padding(16.dp)
+    .background(Color.Red)</code></pre>
+
+    <p>
+        Padding nằm bên ngoài background.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Modifier phổ biến nhất</h2>
+
+    <table>
+        <tr>
+            <th>Modifier</th>
+            <th>Chức năng</th>
+        </tr>
+
+        <tr>
+            <td>fillMaxWidth()</td>
+            <td>Chiếm toàn bộ chiều ngang</td>
+        </tr>
+
+        <tr>
+            <td>fillMaxSize()</td>
+            <td>Chiếm toàn bộ màn hình</td>
+        </tr>
+
+        <tr>
+            <td>padding()</td>
+            <td>Thêm khoảng cách</td>
+        </tr>
+
+        <tr>
+            <td>size()</td>
+            <td>Đặt width + height</td>
+        </tr>
+
+        <tr>
+            <td>background()</td>
+            <td>Đổi màu nền</td>
+        </tr>
+
+        <tr>
+            <td>clip()</td>
+            <td>Bo góc</td>
+        </tr>
+
+        <tr>
+            <td>clickable()</td>
+            <td>Bắt sự kiện click</td>
+        </tr>
+
+        <tr>
+            <td>border()</td>
+            <td>Viền</td>
+        </tr>
+
+        <tr>
+            <td>offset()</td>
+            <td>Di chuyển component</td>
+        </tr>
+
+        <tr>
+            <td>alpha()</td>
+            <td>Độ trong suốt</td>
+        </tr>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Ví dụ Login Button</h2>
+
+    <pre><code>Button(
+    onClick = {},
+    modifier = Modifier
+        .fillMaxWidth()
+        .padding(top = 16.dp),
+    shape = RoundedCornerShape(8.dp)
+) {
+    Text("Login")
+}</code></pre>
+
+    <p>
+        Ý nghĩa:
+    </p>
+
+    <ul>
+        <li>fillMaxWidth() → button full chiều ngang</li>
+        <li>padding(top = 16.dp) → cách phía trên 16dp</li>
+        <li>RoundedCornerShape(8.dp) → bo góc nhẹ</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Modifier và Recomposition</h2>
+
+    <p>
+        Modifier là immutable.
+    </p>
+
+    <p>
+        Điều này nghĩa là mỗi lần:
+    </p>
+
+    <pre><code>.padding()</code></pre>
+
+    <p>
+        Compose sẽ tạo modifier mới thay vì sửa object cũ.
+    </p>
+
+    <p>
+        Điều này giúp Compose:
+    </p>
+
+    <ul>
+        <li>Tối ưu recomposition</li>
+        <li>Dễ tracking UI tree</li>
+        <li>An toàn hơn với state</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Best Practice</h2>
+
+    <h3>1. Luôn expose modifier</h3>
+
+    <pre><code>@Composable
+fun MyButton(
+    modifier: Modifier = Modifier
+) {
+
+}</code></pre>
+
+    <p>
+        Điều này giúp component reusable hơn.
+    </p>
+
+    <h3>2. Không hardcode layout quá nhiều</h3>
+
+    <p>
+        Hãy để modifier truyền từ bên ngoài.
+    </p>
+
+    <h3>3. Chú ý thứ tự modifier</h3>
+
+    <p>
+        Thứ tự khác nhau có thể cho UI hoàn toàn khác.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Tư duy quan trọng trong Compose</h2>
+
+    <div class="highlight">
+        Composable tạo UI
+        <br><br>
+        Modifier chỉnh UI
+    </div>
+
+    <p>
+        Đây là tư duy cốt lõi khi làm việc với Jetpack Compose.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Chi tiết các Modifier thường dùng + Best Practice</h2>
+
+    <h3>1. fillMaxWidth()</h3>
+
+    <pre><code>Modifier.fillMaxWidth()</code></pre>
+
+    <p>
+        Component sẽ chiếm toàn bộ chiều ngang có thể.
+    </p>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Button(
+    onClick = {},
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text("Login")
+}</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Rất phù hợp với button trong login screen</li>
+        <li>Thường dùng cùng padding()</li>
+        <li>Không nên dùng nếu component cần wrap content</li>
+    </ul>
+
+    <h3>2. fillMaxSize()</h3>
+
+    <pre><code>Modifier.fillMaxSize()</code></pre>
+
+    <p>
+        Chiếm toàn bộ width + height.
+    </p>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Column(
+    modifier = Modifier.fillMaxSize()
+)</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Thường dùng cho screen root</li>
+        <li>Không nên lạm dụng ở component nhỏ</li>
+    </ul>
+
+    <h3>3. padding()</h3>
+
+    <pre><code>Modifier.padding(16.dp)</code></pre>
+
+    <p>
+        Tạo khoảng cách xung quanh component.
+    </p>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Text(
+    text = "Hello",
+    modifier = Modifier.padding(16.dp)
+)</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Dùng spacing nhất quán: 8dp, 16dp, 24dp</li>
+        <li>Tránh hardcode lung tung</li>
+        <li>Thứ tự với background rất quan trọng</li>
+    </ul>
+
+    <h3>4. background()</h3>
+
+    <pre><code>Modifier.background(Color.Red)</code></pre>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Box(
+    modifier = Modifier
+        .background(Color.Gray)
+        .padding(16.dp)
+)</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Thường đi cùng clip() nếu muốn bo góc</li>
+        <li>Nên dùng MaterialTheme.colorScheme thay vì hardcode màu</li>
+    </ul>
+
+    <h3>5. clip()</h3>
+
+    <pre><code>Modifier.clip(RoundedCornerShape(8.dp))</code></pre>
+
+    <p>
+        Cắt UI theo shape.
+    </p>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Image(
+    painter = painterResource(id = R.drawable.avatar),
+    contentDescription = null,
+    modifier = Modifier
+        .size(100.dp)
+        .clip(CircleShape)
+)</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Dùng cho image avatar rất nhiều</li>
+        <li>clip() thường nên đặt trước background()</li>
+    </ul>
+
+    <h3>6. clickable()</h3>
+
+    <pre><code>Modifier.clickable { }</code></pre>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Text(
+    text = "Forgot password?",
+    modifier = Modifier.clickable {
+        // navigate
+    }
+)</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Dùng cho card, row, text clickable</li>
+        <li>Không nên nested clickable quá nhiều</li>
+        <li>UI nên có feedback rõ ràng khi click</li>
+    </ul>
+
+    <h3>7. size()</h3>
+
+    <pre><code>Modifier.size(100.dp)</code></pre>
+
+    <p>
+        Set width + height cùng lúc.
+    </p>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Box(
+    modifier = Modifier
+        .size(120.dp)
+        .background(Color.Blue)
+)</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Dùng cho icon, avatar, loading</li>
+        <li>Không nên hardcode quá nhiều fixed size</li>
+    </ul>
+
+    <h3>8. offset()</h3>
+
+    <pre><code>Modifier.offset(x = 10.dp, y = 20.dp)</code></pre>
+
+    <p>
+        Di chuyển component khỏi vị trí gốc.
+    </p>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Text(
+    text = "Badge",
+    modifier = Modifier.offset(x = 8.dp)
+)</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Dùng cho badge, floating UI</li>
+        <li>Không nên lạm dụng để fix layout</li>
+    </ul>
+
+    <h3>9. border()</h3>
+
+    <pre><code>Modifier.border(1.dp, Color.Gray)</code></pre>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Box(
+    modifier = Modifier
+        .border(1.dp, Color.Gray)
+        .padding(16.dp)
+)</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Hay dùng cho debug layout</li>
+        <li>Thường đi cùng RoundedCornerShape</li>
+    </ul>
+
+    <h3>10. alpha()</h3>
+
+    <pre><code>Modifier.alpha(0.5f)</code></pre>
+
+    <p>
+        Chỉnh độ trong suốt.
+    </p>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Text(
+    text = "Disabled",
+    modifier = Modifier.alpha(0.5f)
+)</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Rất hay dùng cho disabled state</li>
+        <li>Không nên alpha quá thấp gây khó đọc</li>
+    </ul>
+
+    <h3>11. weight()</h3>
+
+    <pre><code>Modifier.weight(1f)</code></pre>
+
+    <p>
+        Chia không gian theo tỷ lệ.
+    </p>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Row {
+    Button(
+        onClick = {},
+        modifier = Modifier.weight(1f)
+    ) {
+        Text("Cancel")
+    }
+
+    Button(
+        onClick = {},
+        modifier = Modifier.weight(1f)
+    ) {
+        Text("OK")
+    }
+}</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Rất hữu ích trong Row và Column</li>
+        <li>Giúp layout responsive hơn</li>
+    </ul>
+
+    <h3>12. align()</h3>
+
+    <pre><code>Modifier.align(Alignment.CenterHorizontally)</code></pre>
+
+    <h4>Ví dụ</h4>
+
+    <pre><code>Column {
+    Text(
+        text = "Center",
+        modifier = Modifier.align(Alignment.CenterHorizontally)
+    )
+}</code></pre>
+
+    <h4>Best Practice</h4>
+
+    <ul>
+        <li>Dùng để align component trong parent layout</li>
+        <li>Chỉ hoạt động trong scope phù hợp</li>
+    </ul>
+</div>
+
+</body>
+</html>

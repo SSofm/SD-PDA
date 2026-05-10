@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jetpack Compose Layouts Guide</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background: #f4f7fb;
+          color: #222;
+          line-height: 1.7;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 40px;
+        }
+
+        h1, h2, h3 {
+          color: #153c7a;
+        }
+
+        h1 {
+          border-bottom: 3px solid #153c7a;
+          padding-bottom: 10px;
+        }
+
+        .card {
+          background: white;
+          padding: 24px;
+          border-radius: 16px;
+          margin-bottom: 28px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        pre {
+          background: #1e1e1e;
+          color: #dcdcdc;
+          padding: 16px;
+          border-radius: 10px;
+          overflow-x: auto;
+        }
+
+        code {
+          font-family: Consolas, monospace;
+        }
+
+        ul {
+          padding-left: 20px;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 16px;
+        }
+
+        th, td {
+          border: 1px solid #ccc;
+          padding: 12px;
+          text-align: left;
+        }
+
+        th {
+          background: #dce8ff;
+        }
+
+        .highlight {
+          background: #e9f1ff;
+          border-left: 5px solid #153c7a;
+          padding: 14px;
+          border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Jetpack Compose Layouts Guide</h1>
+
+<div class="card">
+    <h2>Layout trong Compose là gì?</h2>
+
+    <p>
+        Layout là cách sắp xếp component trên màn hình.
+    </p>
+
+    <div class="highlight">
+        Compose layout = sắp xếp UI bằng code
+    </div>
+
+    <p>
+        Thay vì kéo thả như XML cũ, Compose dùng các composable layout như:
+    </p>
+
+    <ul>
+        <li>Column</li>
+        <li>Row</li>
+        <li>Box</li>
+        <li>LazyColumn</li>
+        <li>LazyRow</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>1. Column</h2>
+
+    <p>
+        Column dùng để xếp component theo chiều dọc.
+    </p>
+
+    <pre><code>Column {
+    Text("Username")
+    Text("Password")
+    Button(onClick = {}) {
+        Text("Login")
+    }
+}</code></pre>
+
+    <h3>Kết quả</h3>
+
+    <pre><code>Username
+Password
+[ Login ]</code></pre>
+
+    <h3>Best Practice</h3>
+
+    <ul>
+        <li>Dùng cho login screen, form nhập liệu</li>
+        <li>Thường đi với verticalArrangement</li>
+        <li>Thường đi với horizontalAlignment</li>
+    </ul>
+
+    <h3>Ví dụ thực tế</h3>
+
+    <pre><code>Column(
+    modifier = Modifier.fillMaxSize(),
+    verticalArrangement = Arrangement.Center,
+    horizontalAlignment = Alignment.CenterHorizontally
+) {
+    Text("Login")
+
+    Spacer(modifier = Modifier.height(16.dp))
+
+    Button(onClick = {}) {
+        Text("Continue")
+    }
+}</code></pre>
+</div>
+
+<div class="card">
+    <h2>2. Row</h2>
+
+    <p>
+        Row dùng để xếp component theo chiều ngang.
+    </p>
+
+    <pre><code>Row {
+    Icon(...)
+    Text("Settings")
+}</code></pre>
+
+    <h3>Kết quả</h3>
+
+    <pre><code>[icon] Settings</code></pre>
+
+    <h3>Best Practice</h3>
+
+    <ul>
+        <li>Dùng cho toolbar, item list</li>
+        <li>Hay đi cùng weight()</li>
+        <li>Dùng horizontalArrangement để spacing đẹp hơn</li>
+    </ul>
+
+    <h3>Ví dụ Button chia đều</h3>
+
+    <pre><code>Row(
+    modifier = Modifier.fillMaxWidth()
+) {
+    Button(
+        onClick = {},
+        modifier = Modifier.weight(1f)
+    ) {
+        Text("Cancel")
+    }
+
+    Spacer(modifier = Modifier.width(8.dp))
+
+    Button(
+        onClick = {},
+        modifier = Modifier.weight(1f)
+    ) {
+        Text("OK")
+    }
+}</code></pre>
+</div>
+
+<div class="card">
+    <h2>3. Box</h2>
+
+    <p>
+        Box dùng để chồng component lên nhau.
+    </p>
+
+    <pre><code>Box {
+    Image(...)
+    Text("Avatar")
+}</code></pre>
+
+    <h3>Best Practice</h3>
+
+    <ul>
+        <li>Dùng cho overlay UI</li>
+        <li>Dùng cho badge notification</li>
+        <li>Dùng cho loading overlay</li>
+    </ul>
+
+    <h3>Ví dụ Badge</h3>
+
+    <pre><code>Box {
+    Icon(Icons.Default.Notifications, contentDescription = null)
+
+    Box(
+        modifier = Modifier
+            .size(12.dp)
+            .background(Color.Red, CircleShape)
+            .align(Alignment.TopEnd)
+    )
+}</code></pre>
+</div>
+
+<div class="card">
+    <h2>4. Spacer</h2>
+
+    <p>
+        Spacer dùng để tạo khoảng cách.
+    </p>
+
+    <pre><code>Spacer(modifier = Modifier.height(16.dp))</code></pre>
+
+    <h3>Best Practice</h3>
+
+    <ul>
+        <li>Compose rất thích Spacer thay vì margin như XML</li>
+        <li>Dùng spacing consistent: 8dp, 16dp, 24dp</li>
+    </ul>
+
+    <h3>Ví dụ</h3>
+
+    <pre><code>Column {
+    Text("Title")
+
+    Spacer(modifier = Modifier.height(16.dp))
+
+    Text("Description")
+}</code></pre>
+</div>
+
+<div class="card">
+    <h2>5. LazyColumn</h2>
+
+    <p>
+        LazyColumn là RecyclerView của Compose.
+    </p>
+
+    <div class="highlight">
+        Chỉ render item đang hiển thị.
+    </div>
+
+    <pre><code>LazyColumn {
+    items(users) { user ->
+        Text(user.name)
+    }
+}</code></pre>
+
+    <h3>Best Practice</h3>
+
+    <ul>
+        <li>Dùng cho list lớn</li>
+        <li>Không dùng Column cho hàng trăm item</li>
+        <li>Luôn dùng key nếu có ID ổn định</li>
+    </ul>
+
+    <h3>Ví dụ có key</h3>
+
+    <pre><code>LazyColumn {
+    items(
+        items = users,
+        key = { it.id }
+    ) { user ->
+        UserItem(user)
+    }
+}</code></pre>
+</div>
+
+<div class="card">
+    <h2>6. LazyRow</h2>
+
+    <p>
+        LazyRow là list ngang.
+    </p>
+
+    <pre><code>LazyRow {
+    items(categories) { category ->
+        Chip(category)
+    }
+}</code></pre>
+
+    <h3>Best Practice</h3>
+
+    <ul>
+        <li>Dùng cho category list</li>
+        <li>Dùng cho Netflix-style UI</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Arrangement và Alignment</h2>
+
+    <h3>Arrangement</h3>
+
+    <p>
+        Điều khiển spacing giữa các item.
+    </p>
+
+    <pre><code>verticalArrangement = Arrangement.Center</code></pre>
+
+    <table>
+        <tr>
+            <th>Arrangement</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td>Center</td>
+            <td>Căn giữa</td>
+        </tr>
+
+        <tr>
+            <td>SpaceBetween</td>
+            <td>Khoảng cách đều</td>
+        </tr>
+
+        <tr>
+            <td>SpaceAround</td>
+            <td>Có spacing quanh item</td>
+        </tr>
+
+        <tr>
+            <td>spacedBy(16.dp)</td>
+            <td>Cách nhau 16dp</td>
+        </tr>
+    </table>
+
+    <h3>Alignment</h3>
+
+    <p>
+        Điều khiển vị trí item.
+    </p>
+
+    <pre><code>horizontalAlignment = Alignment.CenterHorizontally</code></pre>
+</div>
+
+<div class="card">
+    <h2>Layout lồng nhau</h2>
+
+    <p>
+        Compose thường dùng nested layout.
+    </p>
+
+    <pre><code>Column {
+
+    Row {
+        Icon(...)
+        Text("Profile")
+    }
+
+    Spacer(modifier = Modifier.height(16.dp))
+
+    Button(onClick = {}) {
+        Text("Logout")
+    }
+}</code></pre>
+
+    <h3>Best Practice</h3>
+
+    <ul>
+        <li>Không nesting quá sâu</li>
+        <li>Tách composable nhỏ nếu UI phức tạp</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>ConstraintLayout trong Compose</h2>
+
+    <p>
+        Compose vẫn có ConstraintLayout.
+    </p>
+
+    <pre><code>implementation("androidx.constraintlayout:constraintlayout-compose")</code></pre>
+
+    <h3>Khi nào nên dùng?</h3>
+
+    <ul>
+        <li>Layout rất phức tạp</li>
+        <li>Nhiều relation giữa component</li>
+    </ul>
+
+    <h3>Nhưng thực tế</h3>
+
+    <div class="highlight">
+        Compose khuyến khích:
+        <br><br>
+        Row + Column + Box
+        <br><br>
+        hơn là ConstraintLayout.
+    </div>
+</div>
+
+<div class="card">
+    <h2>Layout mindset trong Compose</h2>
+
+    <p>
+        Compose layout thường follow flow:
+    </p>
+
+    <pre><code>Column
+→ chia section dọc
+
+Row
+→ chia item ngang
+
+Box
+→ overlay/chồng UI</code></pre>
+
+    <h3>Ví dụ Login Screen</h3>
+
+    <pre><code>Column(
+    modifier = Modifier
+        .fillMaxSize()
+        .padding(24.dp),
+    verticalArrangement = Arrangement.Center
+) {
+
+    Text("Login")
+
+    Spacer(modifier = Modifier.height(16.dp))
+
+    OutlinedTextField(...)
+
+    Spacer(modifier = Modifier.height(12.dp))
+
+    OutlinedTextField(...)
+
+    Spacer(modifier = Modifier.height(24.dp))
+
+    Button(
+        onClick = {},
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text("Login")
+    }
+}</code></pre>
+</div>
+
+<div class="card">
+    <h2>Tổng kết</h2>
+
+    <table>
+        <tr>
+            <th>Layout</th>
+            <th>Mục đích</th>
+        </tr>
+
+        <tr>
+            <td>Column</td>
+            <td>Xếp dọc</td>
+        </tr>
+
+        <tr>
+            <td>Row</td>
+            <td>Xếp ngang</td>
+        </tr>
+
+        <tr>
+            <td>Box</td>
+            <td>Chồng UI</td>
+        </tr>
+
+        <tr>
+            <td>Spacer</td>
+            <td>Tạo khoảng cách</td>
+        </tr>
+
+        <tr>
+            <td>LazyColumn</td>
+            <td>List dọc lớn</td>
+        </tr>
+
+        <tr>
+            <td>LazyRow</td>
+            <td>List ngang</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

@@ -23,7 +23,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.material3.Button
+import androidx.compose.material3.Button    
 import androidx.compose.ui.res.painterResource
 
 
@@ -38,12 +38,31 @@ class MainActivity : ComponentActivity() {
 //                        name = "Android",
 //                        modifier = Modifier.padding(innerPadding)
 //                    )
-                    LoginScreen(
-                        modifier = Modifier.padding(innerPadding)
-                    )
+//                    LoginScreen(
+//                        modifier = Modifier.padding(innerPadding)
+//                    )
+
+                    val counter = remember { mutableStateOf(0) }
+                    val onCLick = {counter.value += 1}
+                    ClickCounter(counter.value, onCLick, modifier = Modifier.padding(innerPadding) )
+
                 }
             }
         }
+    }
+}
+
+@Composable
+fun ClickCounter(count: Int, onCLick: () -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Button(onClick = onCLick) {
+            Text("Button clicked $count times")
+        }
+
     }
 }
 
@@ -147,7 +166,7 @@ fun GreetingPreview() {
     }
 }
 
-@Preview (showBackground = true)
+@Preview(showBackground = true)
 @Composable
 fun LoginScreenPreview() {
     LoginScreen(
